@@ -1,0 +1,7 @@
+/* Popups screen. WordPress admin components; only spacing is set here. */
+.bdpb-admin .bdpb-lead { font-size: 14px; max-width: 720px; }
+.bdpb-admin .bdpb-steps { max-width: 720px; font-size: 14px; }
+.bdpb-admin .bdpb-steps li { margin-bottom: 6px; }
+.bdpb-admin .bdpb-table { max-width: 960px; margin-top: 8px; }
+.bdpb-admin .bdpb-table code { background: transparent; padding: 0; }
+.bdpb-admin .bdpb-more { margin-top: 24px; color: #50575e; max-width: 720px; }

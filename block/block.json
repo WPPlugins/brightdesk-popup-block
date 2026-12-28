@@ -1,0 +1,24 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "brightdesk/popup",
+	"title": "Popup",
+	"category": "design",
+	"icon": "external",
+	"description": "A button that opens a dialog. Build the dialog from normal blocks. Escape or the close button closes it.",
+	"keywords": [ "popup", "modal", "dialog", "lightbox", "offer" ],
+	"textdomain": "brightdesk-popup-block",
+	"attributes": {
+		"popupId": { "type": "string", "default": "" },
+		"buttonText": { "type": "string", "default": "" },
+		"label": { "type": "string", "default": "" },
+		"size": { "type": "string", "default": "medium", "enum": [ "small", "medium", "large" ] },
+		"kind": { "type": "string", "default": "" }
+	},
+	"supports": { "html": false, "align": [ "left", "center", "right" ] },
+	"editorScript": "bdpb-editor",
+	"editorStyle": "bdpb-editor-style",
+	"viewScript": "bdpb-view",
+	"style": "bdpb-style",
+	"render": "file:./render.php"
+}

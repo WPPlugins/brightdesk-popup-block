@@ -1,0 +1,74 @@
+/* Editor-only frame around the dialog content. Uses WordPress admin greys. */
+.bdpb-editor__ask .bdpb-editor__question { margin: 0 0 12px; font-size: 15px; font-weight: 600; width: 100%; }
+.bdpb-editor__choices { display: flex; flex-wrap: wrap; gap: 8px; }
+
+.bdpb-editor .bdpb__open { display: inline-block; min-width: 8em; }
+
+.bdpb-editor__frame {
+	margin-top: 16px;
+	border: 1px solid #dcdcde;
+	border-radius: 2px;
+	background: #f6f7f7;
+	font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+.bdpb-editor__head {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-between;
+	gap: 8px;
+	padding: 8px 12px;
+	border-bottom: 1px solid #dcdcde;
+	background: #fff;
+	font-size: 13px;
+	color: #1e1e1e;
+}
+.bdpb-editor__title { font-weight: 600; }
+.bdpb-editor__title code { font-weight: 400; font-size: 13px; background: #f0f0f1; padding: 1px 4px; }
+.bdpb-editor__tools { display: inline-flex; gap: 4px; }
+.bdpb-editor__note { margin: 0; padding: 8px 12px 0; font-size: 13px; color: #50575e; }
+
+.bdpb-editor__stage { padding: 16px; transition: background-color 0.2s ease-out; }
+.bdpb-editor__dialog {
+	position: relative;
+	box-sizing: border-box;
+	margin: 0 auto;
+	width: 100%;
+	border-radius: 8px;
+	background: var(--wp--preset--color--base, #fff);
+	color: var(--wp--preset--color--contrast, #1e1e1e);
+	box-shadow: 0 0 0 1px #dcdcde;
+}
+.bdpb-editor__dialog.bdpb__dialog--small { max-width: 400px; }
+.bdpb-editor__dialog.bdpb__dialog--medium { max-width: 560px; }
+.bdpb-editor__dialog.bdpb__dialog--large { max-width: 800px; }
+.bdpb-editor__frame.is-phone .bdpb-editor__dialog { max-width: 343px; }
+.bdpb-editor__hint { color: #50575e; }
+
+.bdpb-editor__frame.is-previewing .bdpb-editor__stage { background: rgba(0, 0, 0, 0.55); padding: 48px 16px; }
+.bdpb-editor__frame.is-previewing .bdpb-editor__dialog { box-shadow: none; animation: bdpb-fade 0.2s ease-out; }
+.bdpb-editor__dialog .bdpb__close {
+	position: absolute;
+	top: 4px;
+	right: 4px;
+	width: 44px;
+	height: 44px;
+	border: 0;
+	border-radius: 4px;
+	background: transparent;
+	color: inherit;
+	font-size: 28px;
+	line-height: 1;
+	cursor: pointer;
+	z-index: 2;
+}
+.bdpb-editor__dialog .bdpb__close:focus-visible { outline: 2px solid var(--wp-admin-theme-color, #3858e9); outline-offset: -4px; }
+
+@keyframes bdpb-fade {
+	from { opacity: 0; }
+	to { opacity: 1; }
+}
+@media (prefers-reduced-motion: reduce) {
+	.bdpb-editor__frame.is-previewing .bdpb-editor__dialog { animation: none; }
+	.bdpb-editor__stage { transition: none; }
+}
