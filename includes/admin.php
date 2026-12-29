@@ -74,6 +74,13 @@ function render_page(): void {
 			'orderby'        => 'modified',
 		)
 	) : array();
+	// A password-protected page shows its link names only to people who may edit it.
+	$posts = array_filter(
+		$posts,
+		static function ( $post ) {
+			return '' === $post->post_password || current_user_can( 'edit_post', $post->ID );
+		}
+	);
 	?>
 	<div class="wrap bdpb-admin">
 		<h1><?php esc_html_e( 'Popups', 'brightdesk-popup-block' ); ?></h1>

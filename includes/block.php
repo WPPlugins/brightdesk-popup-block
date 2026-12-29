@@ -147,7 +147,15 @@ function track_post( int $post_id, \WP_Post $post ): void {
 	$has   = 'publish' === $post->post_status && has_block( 'brightdesk/popup', $post );
 	if ( $has && ! in_array( $post_id, $posts, true ) ) {
 		$posts[] = $post_id;
-		update_option( 'bdpb_published', (int) get_option( 'bdpb_published', 0 ) + 1, false );
+		// Each page counts once towards the review link, also when it goes back to draft and is published again.
+		$counted = get_option( 'bdpb_counted', $posts );
+		$counted = is_array( $counted ) ? array_map( 'intval', $counted ) : array();
+		if ( false === get_option( 'bdpb_counted' ) || ! in_array( $post_id, $counted, true ) ) {
+			$counted[] = $post_id;
+			$counted   = array_values( array_unique( $counted ) );
+			update_option( 'bdpb_counted', $counted, false );
+			update_option( 'bdpb_published', count( $counted ), false );
+		}
 	} elseif ( ! $has ) {
 		$posts = array_values( array_diff( $posts, array( $post_id ) ) );
 	}

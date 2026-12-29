@@ -2,7 +2,7 @@
 /**
  * Plugin Name: BrightDesk Popup Block
  * Description: A block that opens a popup dialog from a button or a link on the same page. Build the dialog from normal blocks. Native dialog element: Escape closes it, focus returns to the button, video stops on close.
- * Version: 1.0.0
+ * Version: 1.0.1
  * Requires at least: 6.7
  * Requires PHP: 8.0
  * Author: BrightDesk
@@ -18,7 +18,7 @@ namespace BrightDesk\PopupBlock;
 
 defined( 'ABSPATH' ) || exit;
 
-const VERSION = '1.0.0';
+const VERSION = '1.0.1';
 const SLUG    = 'brightdesk-popup-block';
 const FILE    = __FILE__;
 

@@ -7,6 +7,6 @@
 
 defined( 'WP_UNINSTALL_PLUGIN' ) || exit;
 
-foreach ( array( 'bdpb_posts', 'bdpb_published' ) as $bdpb_option ) {
+foreach ( array( 'bdpb_posts', 'bdpb_published', 'bdpb_counted' ) as $bdpb_option ) {
 	delete_option( $bdpb_option );
 }

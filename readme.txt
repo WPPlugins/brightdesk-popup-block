@@ -4,7 +4,7 @@ Tags: popup, gutenberg, dialog, notice, signup
 Requires at least: 6.7
 Tested up to: 7.2
 Requires PHP: 8.0
-Stable tag: 1.0.0
+Stable tag: 1.0.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -53,6 +53,12 @@ WordPress saves your popup content, settings and link names with the page. Setti
 5. Settings > Popups lists published pages that contain a popup and their link names.
 
 == Changelog ==
+
+= 1.0.1 =
+* Selecting text in a popup and letting go outside it no longer closes the popup. The same goes for a press that starts on an empty part of the popup.
+* A link to a popup you named yourself always opens that popup, also when another name is used twice on the page.
+* Settings > Popups lists a password-protected page only for people who can edit it.
+* In right-to-left languages the first line no longer runs under the close button.
 
 = 1.0.0 =
 * 1.0.0: First release of BrightDesk Popup Block.
